@@ -1,0 +1,5 @@
+export const projectsData = [
+  { id: 1, title: 'The Sapphire Tower', tag: 'Ongoing', location: 'Dubai', desc: 'A 120-story residential tower with rotating private sky gardens and the world\'s highest infinity pool.', features: ['120 Stories', 'Sky Gardens', 'AI-Powered', 'LEED Platinum'], image: 'https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?w=800' },
+  { id: 2, title: 'Marina Residences', tag: 'Coming Soon', location: 'Miami', desc: 'Fifty ultra-luxury waterfront condos with private yacht slips, designed by Zaha Hadid Architects.', features: ['Waterfront', 'Yacht Slips', 'Signature Design', 'Private Beach'], image: 'https://images.pexels.com/photos/261101/pexels-photo-261101.jpeg?w=800' },
+  { id: 3, title: 'Alpine Sanctuary', tag: 'In Development', location: 'Swiss Alps', desc: 'Ten exclusive ski-in/ski-out chalets with private funiculars, helipads, and underground parking.', features: ['Ski Access', 'Helipad', 'Private Funicular', 'Spa Village'], image: 'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?w=800' }
+];

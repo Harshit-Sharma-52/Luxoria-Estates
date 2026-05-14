@@ -1,0 +1,11 @@
+.env
+node_modules/
+.netlify/
+.DS_Store
+*.log
+projectstructure.md
+.env.local
+.env.development.local
+.env.test.local
+.env.example
+

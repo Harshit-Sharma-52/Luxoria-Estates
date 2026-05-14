@@ -1,0 +1,20 @@
+{
+  "name": "luxoria-estates",
+  "version": "1.0.0",
+  "description": "Premium Luxury Real Estate Platform — Google Sheets Backend via Netlify Functions",
+  "scripts": {
+    "build:js": "esbuild src/app.js --bundle --minify --outfile=luxoria.js",
+    "dev:js": "esbuild src/app.js --bundle --outfile=luxoria.js --watch",
+    "dev": "netlify dev",
+    "build": "esbuild src/app.js --bundle --minify --outfile=luxoria.js",
+    "deploy": "npm run build && netlify deploy --prod"
+  },
+  "dependencies": {
+    "google-auth-library": "^9.0.0",
+    "googleapis": "^134.0.0"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^2.6.0",
+    "esbuild": "^0.28.0"
+  }
+}

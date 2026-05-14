@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxoria Estates — Premium Luxury Real Estate</title>
+  <meta name="description" content="Luxoria Estates: World-class luxury real estate. Penthouses, villas, and premium properties in the world's most exclusive locations.">
+  <link rel="stylesheet" href="luxoria.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-building">
+      <div class="loader-roof"></div>
+      <div class="loader-body">
+        <div class="loader-window"></div>
+        <div class="loader-window"></div>
+        <div class="loader-window"></div>
+      </div>
+    </div>
+    <div class="loader-bar">
+      <div class="loader-bar-fill"></div>
+    </div>
+    <div class="loader-text">Luxoria Estates</div>
+  </div>
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="header" id="header">
+  <nav class="nav-container">
+    <a href="#" class="logo" onclick="navigateTo('page-home'); return false;">
+      <div class="logo-icon">
+        <div class="logo-building">
+          <div class="logo-roof"></div>
+          <div class="logo-body-part"></div>
+        </div>
+      </div>
+      <span class="logo-text">Luxoria <span>Estates</span></span>
+    </a>
+
+    <ul class="nav-menu" id="navMenu">
+      <li><a class="nav-link active" data-page="page-home" onclick="navigateTo('page-home')">Home</a></li>
+      <li><a class="nav-link" data-page="page-listings" onclick="navigateTo('page-listings')">Listings</a></li>
+      <li><a class="nav-link" data-page="page-about" onclick="navigateTo('page-about')">About</a></li>
+      <li><a class="nav-link" data-page="page-services" onclick="navigateTo('page-services')">Services</a></li>
+      <li><a class="nav-link" data-page="page-projects" onclick="navigateTo('page-projects')">Projects</a></li>
+      <li><a class="nav-link" data-page="page-blog" onclick="navigateTo('page-blog')">Insights</a></li>
+      <li><a class="nav-link" data-page="page-contact" onclick="navigateTo('page-contact')">Contact</a></li>
+      <!-- mobile-only: shown inside drawer on small screens -->
+      <li class="nav-mobile-only"><a class="nav-link" id="navLoginLink" onclick="handleNavLogin()">Sign In</a></li>
+      <li class="nav-mobile-only"><a class="nav-link nav-cta" onclick="navigateTo('page-booking')">Book Consultation</a></li>
+    </ul>
+
+    <div class="nav-actions" id="navActions">
+      <a class="nav-link nav-signin" id="navLoginLinkDesktop" onclick="handleNavLogin()">Sign In</a>
+      <a class="nav-link nav-cta" onclick="navigateTo('page-booking')">Book Consultation</a>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ PAGE: HOME (LANDING) ============ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Premier Luxury Real Estate
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title-line">Where Dreams<br>Find Addresses</span>
+        <span class="hero-title-line-sub">Beyond Bricks &amp; Mortar</span>
+      </h1>
+      <p class="hero-description">
+        Curating the world's most extraordinary properties for the discerning few.
+        From penthouse sanctuaries to oceanfront estates — your legacy awaits.
+      </p>
+
+      <div class="hero-search">
+        <select class="search-select">
+          <option>Location</option>
+          <option>Dubai Marina</option>
+          <option>Beverly Hills</option>
+          <option>Manhattan</option>
+          <option>French Riviera</option>
+          <option>Monte Carlo</option>
+          <option>Tokyo</option>
+          <option>London</option>
+        </select>
+        <div class="search-divider"></div>
+        <select class="search-select">
+          <option>Property Type</option>
+          <option>Penthouse</option>
+          <option>Villa</option>
+          <option>Estate</option>
+          <option>Apartment</option>
+          <option>Commercial</option>
+        </select>
+        <div class="search-divider"></div>
+        <select class="search-select">
+          <option>Price Range</option>
+          <option>$5M - $10M</option>
+          <option>$10M - $20M</option>
+          <option>$20M - $50M</option>
+          <option>$50M+</option>
+        </select>
+        <button class="search-btn" onclick="navigateTo('page-listings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Search
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number" id="statProperties">0+</div>
+          <div class="hero-stat-label">Luxury Properties</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" id="statClients">0+</div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" id="statCities">0+</div>
+          <div class="hero-stat-label">Global Cities</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties Carousel -->
+  <section class="section section-gradient" id="featured">
+    <div class="section-header">
+      <div class="section-tag">Curated Collection</div>
+      <h2 class="section-title section-title-gradient">Featured Properties</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">The world's most extraordinary residences, handpicked for the discerning</p>
+    </div>
+
+    <div class="featured-carousel-wrapper">
+      <div class="featured-carousel-container">
+        <div class="featured-carousel" id="featuredCarousel"></div>
+        <div class="featured-carousel-indicators" id="featuredIndicators"></div>
+      </div>
+      <div class="featured-carousel-controls">
+        <button class="featured-carousel-btn" onclick="prevFeatured()">‹</button>
+        <button class="featured-carousel-btn" onclick="nextFeatured()">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Stats -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="stats-grid reveal">
+        <div class="stat-card">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$2.8B+</div>
+          <div class="stat-label">Properties Sold</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">120+</div>
+          <div class="stat-label">Awards Won</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Why Luxoria</div>
+        <h2 class="section-title section-title-gradient">The Luxoria Difference</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">White-glove service, global reach, and unparalleled market intelligence</p>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-card">
+          <div class="why-icon"><span class="why-icon-inner">🌍</span></div>
+          <h3 class="why-title">Global Portfolio</h3>
+          <p class="why-desc">Access to off-market properties in 50+ cities worldwide. Our network spans every continent and luxury market.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><span class="why-icon-inner">🤝</span></div>
+          <h3 class="why-title">White-Glove Service</h3>
+          <p class="why-desc">Dedicated relationship managers, private jet viewings, and concierge-level support for every transaction.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><span class="why-icon-inner">📊</span></div>
+          <h3 class="why-title">AI-Powered Insights</h3>
+          <p class="why-desc">Predictive analytics and machine learning deliver real-time market intelligence and investment opportunities.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><span class="why-icon-inner">🔒</span></div>
+          <h3 class="why-title">Absolute Privacy</h3>
+          <p class="why-desc">Discretion is paramount. We handle all transactions with the utmost confidentiality and security protocols.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><span class="why-icon-inner">⚖️</span></div>
+          <h3 class="why-title">Legal Expertise</h3>
+          <p class="why-desc">In-house legal team specializing in cross-border transactions, tax optimization, and estate planning.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><span class="why-icon-inner">🎯</span></div>
+          <h3 class="why-title">Proven Results</h3>
+          <p class="why-desc">$2.8 billion in transactions closed. 98% client satisfaction rate. Hundreds of successful placements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Locations -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Worldwide</div>
+        <h2 class="section-title section-title-gradient">Premium Locations</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">The world's most coveted addresses, from Monaco to Malibu</p>
+      </div>
+      <div class="locations-grid reveal">
+        <div class="location-card large">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0a2e,#1a1a4e);display:flex;align-items:center;justify-content:center;font-size:72px;opacity:0.4;">🗼</div>
+          <div class="location-overlay">
+            <h3 class="location-name">Dubai Marina</h3>
+            <span class="location-count">24 Properties</span>
+          </div>
+        </div>
+        <div class="location-card">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#2a2a4e);display:flex;align-items:center;justify-content:center;font-size:56px;opacity:0.4;">🏔️</div>
+          <div class="location-overlay">
+            <h3 class="location-name">Beverly Hills</h3>
+            <span class="location-count">18 Properties</span>
+          </div>
+        </div>
+        <div class="location-card">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a2a3a,#0a3a5a);display:flex;align-items:center;justify-content:center;font-size:56px;opacity:0.4;">🏙️</div>
+          <div class="location-overlay">
+            <h3 class="location-name">Manhattan</h3>
+            <span class="location-count">31 Properties</span>
+          </div>
+        </div>
+        <div class="location-card">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a0a,#2a2a1a);display:flex;align-items:center;justify-content:center;font-size:56px;opacity:0.4;">🌊</div>
+          <div class="location-overlay">
+            <h3 class="location-name">French Riviera</h3>
+            <span class="location-count">15 Properties</span>
+          </div>
+        </div>
+        <div class="location-card">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0a1a,#1a1a3a);display:flex;align-items:center;justify-content:center;font-size:56px;opacity:0.4;">🏛️</div>
+          <div class="location-overlay">
+            <h3 class="location-name">Monte Carlo</h3>
+            <span class="location-count">12 Properties</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Tours Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Immersive Experience</div>
+        <h2 class="section-title section-title-gradient">360° Virtual Tours</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Experience properties from anywhere in the world with cinematic virtual walkthroughs</p>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-visual">
+          <div class="about-image-frame">
+            <div style="width:100%;height:400px;background:linear-gradient(135deg,#0a0a2e,#1a1a4e);display:flex;align-items:center;justify-content:center;font-size:80px;opacity:0.3;">🎥</div>
+          </div>
+          <div class="about-experience-badge" style="width:140px;height:140px;">
+            <div class="about-experience-number">360°</div>
+            <div class="about-experience-label">Virtual Tour</div>
+          </div>
+        </div>
+        <div>
+          <h2 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;margin-bottom:20px;line-height:1.2;">Walk Through<br>From Anywhere</h2>
+          <p style="color:var(--text-secondary);font-size:16px;line-height:1.8;margin-bottom:24px;">Our state-of-the-art virtual tour technology lets you explore every detail of a property from the comfort of your home. Cinematic quality, interactive hotspots, and real-time guidance from our agents.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <span style="padding:8px 16px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);border-radius:20px;font-size:13px;color:var(--accent-gold);">4K Immersive</span>
+            <span style="padding:8px 16px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);border-radius:20px;font-size:13px;color:var(--accent-gold);">Interactive Hotspots</span>
+            <span style="padding:8px 16px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);border-radius:20px;font-size:13px;color:var(--accent-gold);">Live Agent Guided</span>
+            <span style="padding:8px 16px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);border-radius:20px;font-size:13px;color:var(--accent-gold);">VR Ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-dark" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Testimonials</div>
+        <h2 class="section-title section-title-gradient">Voices of Luxury</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">What our discerning clients say about their experience</p>
+      </div>
+      <div class="testimonials-grid reveal">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Luxoria found us a penthouse that wasn't even on the market yet. Their network and discretion are unmatched. The entire process felt like a collaboration with trusted partners, not agents.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AK</div>
+            <div class="testimonial-info">
+              <h4>Alina Kovacs</h4>
+              <span>CEO, Kovacs Capital — Monaco</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">From the initial consultation to the final handover, every detail was handled with extraordinary care. The virtual tour technology allowed us to purchase our villa from across the Atlantic.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">DW</div>
+            <div class="testimonial-info">
+              <h4>David &amp; Wei Chen</h4>
+              <span>Tech Entrepreneurs — Singapore</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">We've worked with luxury real estate firms globally, and Luxoria's service is a class apart. Their AI-driven market insights helped us make an investment that's already appreciated 22%.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JR</div>
+            <div class="testimonial-info">
+              <h4>James Rothschild</h4>
+              <span>Private Investor — London</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Property Recommendations -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">AI Powered</div>
+        <h2 class="section-title section-title-gradient">Smart Recommendations</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Our AI analyzes your preferences to find your perfect property match</p>
+      </div>
+      <div class="properties-grid reveal" id="aiRecommendations" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));"></div>
+    </div>
+  </section>
+
+  <!-- Luxury Lifestyle Gallery -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Gallery</div>
+        <h2 class="section-title section-title-gradient">Luxury Lifestyle</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">A glimpse into the world of extraordinary living</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-item">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0a2e,#1a1a4e);display:flex;align-items:center;justify-content:center;font-size:60px;opacity:0.3;">🌅</div>
+          <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+        <div class="gallery-item">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#2a1a3e);display:flex;align-items:center;justify-content:center;font-size:36px;opacity:0.3;">🏊</div>
+          <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+        <div class="gallery-item">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a2a1a,#0a3a2a);display:flex;align-items:center;justify-content:center;font-size:36px;opacity:0.3;">🌴</div>
+          <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+        <div class="gallery-item">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1a1a,#3a2a1a);display:flex;align-items:center;justify-content:center;font-size:36px;opacity:0.3;">🍷</div>
+          <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+        <div class="gallery-item">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a1a2a,#1a2a3a);display:flex;align-items:center;justify-content:center;font-size:36px;opacity:0.3;">🌆</div>
+          <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted Partners -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Partners</div>
+        <h2 class="section-title section-title-gradient">Trusted By The Best</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="partners-grid reveal">
+        <span class="partner-item">Christie's</span>
+        <span class="partner-item">Sotheby's</span>
+        <span class="partner-item">Forbes Global</span>
+        <span class="partner-item">Bloomberg</span>
+        <span class="partner-item">Financial Times</span>
+        <span class="partner-item">The Wall Street Journal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section section-dark">
+    <div class="cta-container">
+      <h2 class="cta-title">Your Legacy Awaits</h2>
+      <p class="cta-description">Begin your journey with the world's most exclusive real estate advisor. Let us find the property that defines your next chapter.</p>
+      <div class="cta-buttons">
+        <button class="btn-primary" onclick="navigateTo('page-booking')">📅 Book a Consultation</button>
+        <button class="btn-secondary" onclick="navigateTo('page-listings')">Browse Properties</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: PROPERTY LISTINGS ============ -->
+<div class="page" id="page-listings">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Portfolio</div>
+        <h2 class="section-title section-title-gradient">Luxury Properties</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Explore our curated collection of the world's finest residences</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all" onclick="renderListings('all')">All</button>
+        <button class="filter-btn" data-filter="sale" onclick="renderListings('sale')">For Sale</button>
+        <button class="filter-btn" data-filter="luxury" onclick="renderListings('luxury')">Luxury</button>
+        <button class="filter-btn" data-filter="modern" onclick="renderListings('modern')">Modern</button>
+      </div>
+
+      <div class="properties-grid" id="listingsGrid"></div>
+
+      <div class="load-more">
+        <div class="load-more-spinner" id="loadMoreSpinner"></div>
+        <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreListings()">Load More Properties</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: ABOUT COMPANY ============ -->
+<div class="page" id="page-about">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="about-grid reveal">
+        <div class="about-visual">
+          <div class="about-image-frame">
+            <div style="width:100%;height:500px;background:linear-gradient(135deg,#0a0a2e,#1a1a4e);display:flex;align-items:center;justify-content:center;font-size:100px;opacity:0.3;">🏛️</div>
+          </div>
+          <div class="about-experience-badge">
+            <div class="about-experience-number">25+</div>
+            <div class="about-experience-label">Years of Excellence</div>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="section-tag">Our Story</div>
+          <h2>Redefining Luxury<br>Real Estate</h2>
+          <p>Founded in 2000, Luxoria Estates has grown from a boutique agency into a global powerhouse in luxury real estate. Our journey has been defined by an unwavering commitment to excellence, discretion, and innovation.</p>
+          <p>Today, we operate in 50+ cities across 6 continents, managing a portfolio of $2.8 billion in ultra-premium properties. Our team of 200+ specialists combines local expertise with global reach, delivering white-glove service to the world's most discerning clients.</p>
+          <div class="about-values">
+            <div class="about-value">
+              <div class="about-value-icon">✦</div>
+              <span class="about-value-text">Uncompromising Quality</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">🔒</div>
+              <span class="about-value-text">Absolute Discretion</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">🌍</div>
+              <span class="about-value-text">Global Expertise</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">💡</div>
+              <span class="about-value-text">Innovation First</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">🤝</div>
+              <span class="about-value-text">Client-Centric</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">📈</div>
+              <span class="about-value-text">Proven Results</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Stats -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="stats-grid reveal" data-reveal-id="stats">
+        <div class="stat-card">
+          <div class="stat-number">2000</div>
+          <div class="stat-label">Founded</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Global Cities</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">Team Members</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2000+</div>
+          <div class="stat-label">Properties Sold</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: AGENT PROFILES ============ -->
+<div class="page" id="page-agents">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Our Team</div>
+        <h2 class="section-title section-title-gradient">Meet Your Advisors</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">World-class expertise, personalized service, unparalleled network</p>
+      </div>
+      <div class="agents-grid reveal" id="agentsGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: SERVICES ============ -->
+<div class="page" id="page-services">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title section-title-gradient">Premium Services</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Comprehensive luxury real estate solutions tailored to your needs</p>
+      </div>
+      <div class="services-grid reveal" id="servicesGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: LUXURY PROJECTS SHOWCASE ============ -->
+<div class="page" id="page-projects">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Development</div>
+        <h2 class="section-title section-title-gradient">Signature Projects</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Iconic developments shaping the skyline of tomorrow</p>
+      </div>
+      <div class="project-showcase reveal" id="projectsContainer"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: BLOG / INSIGHTS ============ -->
+<div class="page" id="page-blog">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Insights</div>
+        <h2 class="section-title section-title-gradient">Luxury Perspectives</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Expert analysis, market trends, and the art of luxury living</p>
+      </div>
+      <div class="blog-grid reveal" id="blogGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: CONTACT ============ -->
+<div class="page" id="page-contact">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Get in Touch</div>
+        <h2 class="section-title section-title-gradient">Let's Connect</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Begin your journey with the world's most exclusive real estate advisor</p>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-form-wrap">
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" required placeholder="Your full name">
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="Your email address">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="Your phone number">
+              </div>
+              <div class="form-group">
+                <label>Interest</label>
+                <select name="interest">
+                  <option>Buying a Property</option>
+                  <option>Selling a Property</option>
+                  <option>Renting</option>
+                  <option>Investment</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea name="message" rows="5" required placeholder="Tell us about your vision..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message →</button>
+          </form>
+        </div>
+        <div>
+          <a href="tel:+37797700000" class="contact-info-card">
+            <div class="contact-info-icon">📞</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">+377 97 700 000</div>
+            </div>
+          </a>
+          <a href="mailto:hello@luxoriaestates.com" class="contact-info-card">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">hello@luxoriaestates.com</div>
+            </div>
+          </a>
+          <div class="contact-info-card">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Headquarters</div>
+              <div class="contact-info-value">47 Avenue de Monaco<br>Monte Carlo, 98000</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon">🕐</div>
+            <div>
+              <div class="contact-info-label">Office Hours</div>
+              <div class="contact-info-value">Mon–Sat: 9AM – 8PM<br>Sunday: By appointment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: BOOK CONSULTATION ============ -->
+<div class="page" id="page-booking">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Schedule</div>
+        <h2 class="section-title section-title-gradient">Book a Consultation</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Reserve a private session with our luxury real estate advisors</p>
+      </div>
+      <div class="booking-grid reveal">
+        <div id="bookingCalendar"></div>
+        <div>
+          <div style="padding:30px;background:linear-gradient(145deg,rgba(26,26,46,0.3),rgba(18,18,30,0.5));border:1px solid var(--metal-dark);border-radius:20px;">
+            <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:20px;">Your Details</h3>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="bookingName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="bookingEmail" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="bookingPhone" placeholder="Enter your phone">
+            </div>
+            <div class="form-group">
+              <label>Consultation Type</label>
+              <select id="bookingType">
+                <option>Property Purchase</option>
+                <option>Property Sale</option>
+                <option>Investment Advisory</option>
+                <option>Portfolio Review</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Notes</label>
+              <textarea id="bookingNotes" rows="4" placeholder="Any specific requirements..."></textarea>
+            </div>
+            <button class="submit-btn" onclick="confirmBooking()">Confirm Booking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: SAVED PROPERTIES ============ -->
+<div class="page" id="page-saved">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Favorites</div>
+        <h2 class="section-title section-title-gradient">Saved Properties</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Your curated collection of dream properties</p>
+      </div>
+      <div class="saved-grid reveal" id="savedGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: USER DASHBOARD ============ -->
+<div class="page" id="page-dashboard">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="dashboard-header">
+        <div>
+          <h2 class="dashboard-title">Welcome back, <span id="dashboardUserName">Client</span></h2>
+          <p class="dashboard-greeting">Here's your luxury real estate overview</p>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-action-btn" onclick="navigateTo('page-listings')">🔍 Browse</button>
+          <button class="quick-action-btn" onclick="navigateTo('page-saved')">💎 Saved</button>
+          <button class="quick-action-btn" onclick="navigateTo('page-booking')">📅 Book</button>
+          <button class="quick-action-btn" style="border-color:rgba(239,68,68,0.3);color:#ef4444;" onclick="logoutUser()">🚪 Logout</button>
+        </div>
+      </div>
+      <div class="dashboard-cards" id="dashboardCards"></div>
+      <div class="dashboard-table-wrap">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dashboardTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: ADMIN DASHBOARD ============ -->
+<div class="page" id="page-admin">
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <div class="dashboard-header">
+        <div>
+          <h2 class="dashboard-title">Admin Dashboard</h2>
+          <p class="dashboard-greeting">Property portfolio overview &amp; analytics</p>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-action-btn" onclick="openAddPropertyModal()">➕ Add Property</button>
+          <button class="quick-action-btn" onclick="showAdminReports()">📊 Reports</button>
+          <button class="quick-action-btn" onclick="navigateTo('page-agents')">👥 Agents</button>
+          <button class="quick-action-btn" style="border-color:rgba(239,68,68,0.3);color:#ef4444;" onclick="logoutUser()">🚪 Logout</button>
+        </div>
+      </div>
+      <div class="dashboard-cards" id="adminStats"></div>
+      <div class="dashboard-table-wrap">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Price</th>
+              <th>Location</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: LOGIN ============ -->
+<div class="page" id="page-login">
+  <section class="section" style="padding-top:140px;min-height:100vh;display:flex;align-items:center;">
+    <div class="container">
+      <div style="max-width:440px;margin:0 auto;">
+        <div style="text-align:center;margin-bottom:40px;">
+          <div style="font-size:48px;margin-bottom:16px;">🔐</div>
+          <h2 class="section-title" style="font-size:32px;">Welcome Back</h2>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-secondary);font-size:15px;">Sign in to access your dashboard</p>
+        </div>
+        <div style="padding:36px;background:linear-gradient(145deg,rgba(26,26,46,0.4),rgba(18,18,30,0.6));border:1px solid var(--metal-dark);border-radius:20px;">
+          <div id="loginError" style="display:none;padding:12px 16px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:10px;color:#ef4444;font-size:13px;margin-bottom:20px;"></div>
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="loginUsername" placeholder="Enter your username" style="background:var(--carbon-dark);border:1px solid var(--metal-dark);border-radius:10px;padding:14px 16px;width:100%;color:var(--text-primary);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:all 0.3s ease;" onfocus="this.style.borderColor='var(--accent-gold)'" onblur="this.style.borderColor='var(--metal-dark)'">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" style="background:var(--carbon-dark);border:1px solid var(--metal-dark);border-radius:10px;padding:14px 16px;width:100%;color:var(--text-primary);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:all 0.3s ease;" onfocus="this.style.borderColor='var(--accent-gold)'" onblur="this.style.borderColor='var(--metal-dark)'" onkeydown="if(event.key==='Enter')handleLogin()">
+          </div>
+          <button class="submit-btn" id="loginBtn" onclick="handleLogin()" style="margin-bottom:16px;">Sign In</button>
+          <div style="text-align:center;">
+            <a href="#" onclick="navigateTo('page-home');return false;" style="color:var(--text-dim);font-size:13px;text-decoration:none;">← Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PROPERTY DETAIL MODAL ============ -->
+<div class="overlay" id="propertyOverlay" onclick="if(event.target===this)closePropertyDetail()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">Property Details</h2>
+      <button class="modal-close" onclick="closePropertyDetail()">×</button>
+    </div>
+    <div class="modal-body" id="propertyDetailBody"></div>
+  </div>
+</div>
+
+<!-- ============ BLOG DETAIL MODAL ============ -->
+<div class="overlay" id="blogOverlay" onclick="if(event.target===this)closeBlogPost()">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:720px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="blogModalTitle">Article</h2>
+      <button class="modal-close" onclick="closeBlogPost()">×</button>
+    </div>
+    <div class="modal-body" id="blogModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ ADD PROPERTY MODAL ============ -->
+<div class="overlay" id="addPropertyOverlay" onclick="if(event.target===this)closeAddPropertyModal()">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:600px;">
+    <div class="modal-header">
+      <h2 class="modal-title">Add New Property</h2>
+      <button class="modal-close" onclick="closeAddPropertyModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="addPropertyForm" onsubmit="addNewProperty(event)" style="display:grid;gap:16px;">
+        <div class="form-group"><label>Title</label><input type="text" id="propTitle" class="modal-input" required></div>
+        <div class="form-group"><label>Location</label><input type="text" id="propLocation" class="modal-input" required></div>
+        <div class="form-group"><label>Price Label</label><input type="text" id="propPrice" class="modal-input" placeholder="e.g. $8.5M" required></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="form-group"><label>Type</label><select id="propType" class="modal-input"><option>Penthouse</option><option>Villa</option><option>Estate</option><option>Apartment</option><option>Commercial</option></select></div>
+          <div class="form-group"><label>Bedrooms</label><input type="number" id="propBeds" class="modal-input" value="4" min="1"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="form-group"><label>Bathrooms</label><input type="number" id="propBaths" class="modal-input" value="4" min="1"></div>
+          <div class="form-group"><label>Sq Ft</label><input type="number" id="propSqft" class="modal-input" value="3000" min="1"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="form-group"><label>Tag</label><select id="propTag" class="modal-input"><option>new</option><option>featured</option><option>standard</option></select></div>
+          <div class="form-group"><label>Category</label><select id="propCategory" class="modal-input"><option>luxury</option><option>modern</option><option>commercial</option></select></div>
+        </div>
+        <div class="form-group"><label>Image URL</label><input type="text" id="propImage" class="modal-input" placeholder="https://images.pexels.com/..."></div>
+        <div class="form-group"><label>Features (comma separated)</label><input type="text" id="propFeatures" class="modal-input" placeholder="Pool, Garden, Garage"></div>
+        <div class="form-group"><label>Description</label><textarea id="propDesc" class="modal-input" rows="3" placeholder="Brief description..." style="resize:vertical;"></textarea></div>
+        <button type="submit" class="submit-btn" style="margin-top:8px;">Add Property</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REPORTS MODAL ============ -->
+<div class="overlay" id="reportsOverlay" onclick="if(event.target===this)closeReportsModal()">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:700px;">
+    <div class="modal-header">
+      <h2 class="modal-title">Portfolio Reports</h2>
+      <button class="modal-close" onclick="closeReportsModal()">×</button>
+    </div>
+    <div class="modal-body" id="reportsBody"></div>
+  </div>
+</div>
+
+<!-- ============ ENQUIRY DETAIL MODAL ============ -->
+<div class="overlay" id="enquiryOverlay" onclick="if(event.target===this)closeEnquiryModal()">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:500px;">
+    <div class="modal-header">
+      <h2 class="modal-title">Enquiry Details</h2>
+      <button class="modal-close" onclick="closeEnquiryModal()">×</button>
+    </div>
+    <div class="modal-body" id="enquiryBody"></div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-icon">
+          <div class="logo-building">
+            <div class="logo-roof"></div>
+            <div class="logo-body-part"></div>
+          </div>
+        </div>
+        <span class="footer-logo-text">Luxoria Estates</span>
+      </div>
+      <p class="footer-description">Curating the world's most extraordinary properties for the discerning few. Beyond bricks &amp; mortar — we build legacies.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <div class="footer-links">
+        <a onclick="navigateTo('page-home')">Home</a>
+        <a onclick="navigateTo('page-listings')">Properties</a>
+        <a onclick="navigateTo('page-about')">About Us</a>
+        <a onclick="navigateTo('page-services')">Services</a>
+        <a onclick="navigateTo('page-blog')">Insights</a>
+        <a onclick="navigateTo('page-contact')">Contact</a>
+        <a onclick="navigateTo('page-dashboard')">Dashboard</a>
+        <a onclick="navigateTo('page-admin')">Admin</a>
+        <a onclick="navigateTo('page-saved')">Saved</a>
+        <a onclick="navigateTo('page-booking')">Book</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Property Types</h4>
+      <div class="footer-links">
+        <a onclick="navigateTo('page-listings')">Penthouses</a>
+        <a onclick="navigateTo('page-listings')">Villas</a>
+        <a onclick="navigateTo('page-listings')">Estates</a>
+        <a onclick="navigateTo('page-listings')">Modern Apartments</a>
+        <a onclick="navigateTo('page-listings')">Commercial</a>
+        <a onclick="navigateTo('page-listings')">Land &amp; Development</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Newsletter</h4>
+      <p style="color:var(--text-secondary);font-size:13px;margin-bottom:16px;line-height:1.6;">Exclusive properties, market insights, and investment opportunities delivered weekly.</p>
+      <form class="footer-newsletter" id="newsletterForm">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copyright">© 2026 Luxoria Estates. All rights reserved.</div>
+    <div class="footer-credits">Crafted with precision by <span>Luxoria</span></div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING CTA ============ -->
+<button class="floating-cta" onclick="navigateTo('page-booking')">
+  <span class="floating-cta-icon">📅</span>
+  <span class="floating-cta-text">Book Now</span>
+</button>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="luxoria.js"></script>
+</body>
+</html>
