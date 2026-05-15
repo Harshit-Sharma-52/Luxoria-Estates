@@ -6,8 +6,8 @@ exports.handler = async (event) => {
   try {
     const { username, password } = JSON.parse(event.body);
 
-    const validUser = (process.env.USERNAME || 'luxoria.india').trim();
-    const validPass = (process.env.PASSWORD || 'luxoria@123').trim();
+    const validUser = (process.env.ADMIN_USERNAME || 'luxoria.india').trim();
+    const validPass = (process.env.ADMIN_PASSWORD || 'luxoria@123').trim();
 
     console.log(`Auth: comparing "${username}" vs "${validUser}", password length: ${password?.length} vs ${validPass?.length}`);
 

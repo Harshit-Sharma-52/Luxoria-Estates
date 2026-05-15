@@ -26,7 +26,7 @@ async function handleLogin() {
     await loginUser(username, password);
     updateNavForAuth();
     const intent = getRedirectIntent();
-    if (window.navigateTo) window.navigateTo(intent || 'page-dashboard');
+    if (window.navigateTo) window.navigateTo(intent || 'page-admin');
   } catch (err) {
     if (errorEl) { errorEl.textContent = err.message || 'Invalid credentials.'; errorEl.style.display = 'block'; }
   }

@@ -1181,6 +1181,7 @@ section[id] {
   display: flex;
   gap: 16px;
   padding-top: 10px;
+  padding-bottom: 16px;
   border-top: 1px solid var(--metal-dark);
 }
 

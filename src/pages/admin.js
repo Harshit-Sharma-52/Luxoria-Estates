@@ -38,7 +38,7 @@ export function renderAdminDashboard() {
           <span class="dashboard-card-label">Total Value</span>
           <div class="dashboard-card-icon">💰</div>
         </div>
-        <div class="dashboard-card-value">$184M+</div>
+        <div class="dashboard-card-value">₹184M+</div>
         <div class="dashboard-card-change up">↑ Portfolio growing</div>
       </div>
       <div class="dashboard-card" onclick="navigateTo('page-agents')">
